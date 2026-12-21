@@ -1,4 +1,4 @@
-import express from "express";
+import express, { type Request, type Response } from "express";
 import cors from "cors";
 import { PORT, FRONTEND_URL, NODE_ENV } from "./config/env.js";
 import candleRoute from "./routes/candleRoute.js";
@@ -18,6 +18,11 @@ app.use(
 
 app.use('/api/candles', candleRoute);
 app.use('/api/coins', coinRoute);
+
+// health check endpoint
+app.get('/health', (_req: Request, res: Response) => {
+  res.status(200).json({ status: 'OK', message: 'Krypta server is healthy' });
+});
 
 const server = app.listen(Number(PORT), '0.0.0.0', () => {
   logger.info(`Server running on port ${PORT}`);

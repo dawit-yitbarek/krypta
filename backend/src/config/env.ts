@@ -4,7 +4,6 @@ import logger from './logger.js';
 dotenv.config();
 
 
-
 const envSchema = z.object({
     NODE_ENV: z.string().default('development').refine((val) => ['development', 'production'].includes(val), {
         message: 'NODE_ENV must be either "development" or "production"',
@@ -12,6 +11,7 @@ const envSchema = z.object({
     PORT: z.coerce.number().default(3000),
     BACKEND_URL: z.string().url(),
     FRONTEND_URL: z.string().url(),
+    COINGECKO_DEMO_API_KEY: z.string().optional(),
 });
 
 const parseEnv = () => {
@@ -26,4 +26,4 @@ const parseEnv = () => {
     return result.data;
 };
 
-export const { NODE_ENV, PORT, BACKEND_URL, FRONTEND_URL } = parseEnv();
+export const { NODE_ENV, PORT, BACKEND_URL, FRONTEND_URL, COINGECKO_DEMO_API_KEY } = parseEnv();

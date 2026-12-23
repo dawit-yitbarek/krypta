@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import logger from '../config/logger.js';
+import { COINGECKO_DEMO_API_KEY } from '../config/env.js';
 
 export const getTopMarketCapCoins = async (req: Request, res: Response) => {
     const rawLimit = Number(req.query.limit ?? 100);
@@ -19,6 +20,9 @@ export const getTopMarketCapCoins = async (req: Request, res: Response) => {
         url.searchParams.set("page", "1");
 
         const headers: HeadersInit = { accept: "application/json" };
+        if (COINGECKO_DEMO_API_KEY) {
+            headers["x-cg-demo-api-key"] = COINGECKO_DEMO_API_KEY;
+        }
 
         const response = await fetch(url, { headers });
         const data = await response.json();
